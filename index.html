@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="styles.css?v=revue-32-20261118">
 <script src="data.js?v=revue-32-20261118" defer></script>
 <script src="app.js?v=revue-32-20261118" defer></script>
+<script src="dilution.js?v=medgeek-1" defer></script>
+<script src="tools.js?v=medgeek-1" defer></script>
 </head>
 <body>
 <a class="skip" href="#search">Aller à la recherche</a>
@@ -20,7 +22,7 @@
     <div><h1>Le Carnet de Coco</h1><p>La Nature, <em>l’Essentiel en toute connaissance.</em></p></div>
   </a>
   <nav class="main-nav" aria-label="Navigation principale">
-    <a href="#catalog">Herbier</a><a href="#quiz">Quiz</a>
+    <a href="#catalog">Herbier</a><a href="#tools">Outils</a><a href="#quiz">Quiz</a>
     <button type="button" id="my-oils" aria-pressed="false">♡ Mes huiles <span id="favorite-count">0</span></button>
   </nav>
 </header>
@@ -65,6 +67,36 @@
     </aside>
     <article id="detail" class="detail" aria-label="Fiche de l’huile essentielle"></article>
   </div>
+  <section id="tools" class="learning-card medgeek-tools" aria-labelledby="tools-title">
+    <h2 id="tools-title">Préparer sa lecture, vérifier son calcul</h2>
+    <p>Un espace pédagogique pour compléter les fiches du carnet.</p>
+    <details><summary>Avant tout usage : les points à vérifier</summary>
+      <p>Vérifiez l’espèce, le chémotype, la voie prévue et la notice du produit. L’absence de contre-indication renseignée dans une fiche ne garantit pas l’absence de risque.</p>
+      <p>L’Anses déconseille les huiles essentielles aux enfants et aux femmes enceintes ; elle recommande un conseil professionnel avant tout usage. Conservez les flacons hors de portée des enfants, séparés des soins des nourrissons.</p>
+      <p><a href="https://www.anses.fr/fr/article/huiles-essentielles-risques-precautions" target="_blank" rel="noopener noreferrer">Anses · risques et précautions (17 décembre 2024)</a> · vérifié le 1 décembre 2026.</p>
+    </details>
+    <details><summary>Calculer une dilution en volume</summary>
+      <p>Ce calcul suppose une huile essentielle non prédiluée et un support compatible. Il traduit une concentration déjà définie avec un professionnel ou dans une notice ; il ne choisit ni dose, ni voie, ni concentration adaptée. Il ne convertit pas les gouttes, dont le volume varie.</p>
+      <form id="dilution-form">
+        <label for="dilution-volume">Volume final du mélange (mL)</label>
+        <input id="dilution-volume" name="volume" type="text" inputmode="decimal" required aria-describedby="dilution-help" placeholder="Ex. 30">
+        <label for="dilution-concentration">Concentration retenue (% v/v)</label>
+        <input id="dilution-concentration" name="concentration" type="text" inputmode="decimal" required placeholder="Saisir une concentration">
+        <p id="dilution-help">HE = volume final × concentration / 100 ; support = volume final − HE. Les bornes du calcul sont mathématiques et ne constituent pas des limites de sécurité.</p>
+        <label class="check-label"><input type="checkbox" required> Je dispose d’une concentration définie indépendamment de ce calcul.</label>
+        <button type="submit">Calculer les volumes</button>
+      </form>
+      <p id="dilution-result" role="status" aria-live="polite">Aucun calcul effectué.</p>
+    </details>
+    <details><summary>Comprendre les sources et les niveaux de preuve</summary>
+      <p><strong>Usage traditionnel :</strong> une ancienneté d’utilisation ne remplace pas une démonstration clinique. Pour l’huile de lavande, l’EMA fonde ses conclusions sur l’usage traditionnel et souligne les limites des essais considérés.</p>
+      <p><strong>Essai clinique :</strong> lire la préparation étudiée, la population, le comparateur, le résultat et les limites. Un résultat sur un produit précis n’est pas transposable à toutes les huiles du commerce.</p>
+      <p><strong>Signal de vigilance :</strong> il renseigne sur un risque ; il ne démontre pas une efficacité. Les données manquantes doivent rester visibles.</p>
+      <p><a href="https://www.ema.europa.eu/en/medicines/herbal/lavandulae-aetheroleum" target="_blank" rel="noopener noreferrer">EMA · Lavandulae aetheroleum, synthèse du HMPC</a> · vérifié le 1 décembre 2026.</p>
+    </details>
+    <button id="print-sheet" type="button">Imprimer la fiche affichée</button>
+    <p>Aucune information personnelle ou donnée de santé n’est nécessaire à ces outils. Évitez d’en saisir dans vos mémos.</p>
+  </section>
   <section id="quiz" class="learning-card" aria-labelledby="quiz-heading">
     <h2 id="quiz-heading">Quiz des bons réflexes</h2>
     <div id="quiz-body"></div>
