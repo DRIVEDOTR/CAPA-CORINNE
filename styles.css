@@ -168,3 +168,7 @@ footer {align-items:center}
 @media print {.route-guide,.learning-card {display:none!important}.oil-header-top {display:none}}
 .product-amount {padding:9px 11px;border-radius:8px;background:var(--teal-light);color:var(--teal)}
 .library-views button span.view-label {padding:0;margin:0;border-radius:0;background:none;color:inherit;font-size:inherit}
+
+/* Outils pédagogiques MedGeek */
+.medgeek-tools details{border-top:1px solid #d6ccdf;padding:1rem 0}.medgeek-tools summary{cursor:pointer;font-weight:700;font-size:1rem}.medgeek-tools p{line-height:1.6}.medgeek-tools form{display:grid;gap:.75rem;max-width:38rem}.medgeek-tools input[type=text]{font:inherit;padding:.75rem;border:1px solid #80678f;border-radius:.5rem;width:100%;background:#fff;color:#30203e}.medgeek-tools button{font:inherit;padding:.7rem 1rem;border:1px solid #644679;border-radius:.5rem;background:#4a2b68;color:#fff;cursor:pointer}.medgeek-tools :focus-visible{outline:3px solid #8961ad;outline-offset:3px}#dilution-result{padding:1rem;background:#f3eef7;border-radius:.5rem}
+@media print{.medgeek-tools{display:none!important}#detail #memo{display:none!important}#detail .sources{display:block!important}}
